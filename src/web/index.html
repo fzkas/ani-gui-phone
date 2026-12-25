@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#16243f">
+<title>ani-gui</title>
+<link rel="manifest" href="/app.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="view"></main>
+
+<section id="watch" hidden>
+  <video id="video" controls playsinline></video>
+  <div class="watch-info">
+    <h1 id="watch-title"></h1>
+    <p id="watch-episode"></p>
+    <p id="watch-note" role="status"></p>
+    <div class="watch-actions">
+      <button id="skip" class="primary">Skip intro</button>
+      <button id="previous">Previous</button>
+      <button id="next">Next</button>
+    </div>
+    <label class="field">Source <select id="source"></select></label>
+    <button id="all-episodes" class="quiet">All episodes</button>
+  </div>
+</section>
+
+<nav id="bar">
+  <button id="back" class="icon" aria-label="Back" hidden>
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <form id="search" role="search">
+    <input id="query" type="search" placeholder="Search anime" aria-label="Search anime"
+           enterkeyhint="search" autocomplete="off" maxlength="200">
+  </form>
+  <button id="settings-open" class="icon" aria-label="Settings">
+    <svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>
+  </button>
+</nav>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">Settings</h2>
+    <label class="field">Language
+      <select id="dub"><option value="">Subtitled</option><option value="1">Dubbed</option></select>
+    </label>
+    <label class="field">Quality
+      <select id="quality">
+        <option value="best">Best available</option><option value="1080">1080p</option>
+        <option value="720">720p</option><option value="480">480p</option><option value="360">360p</option>
+      </select>
+    </label>
+    <label class="field">Autoplay next episode <input id="autoplay" type="checkbox"></label>
+    <div class="field"><span>Version <span id="version"></span></span>
+      <button id="update-check" type="button">Check for updates</button></div>
+    <p id="update-note" role="status"></p>
+    <button class="primary">Done</button>
+    <button id="quit" type="button" class="quiet">Stop ani-gui</button>
+  </form>
+</dialog>
+
+<script src="/hls.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
